@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DNA HyperLab | Interactive Genome Intelligence</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <p class="eyebrow">DNA Project Showcase</p>
+      <h1>DNA HyperLab</h1>
+      <p class="subtitle">
+        A browser-based, high-complexity DNA analytics platform with a reactive helix model,
+        deep sequence intelligence, and publication-style biological interpretation.
+      </p>
+    </div>
+  </header>
+
+  <main class="container app-grid">
+    <section class="card input-panel">
+      <h2>Sequence Console</h2>
+      <p class="muted">
+        Enter any DNA sequence (A/T/C/G). Analysis and model update together.
+      </p>
+      <label for="dnaInput">DNA sequence</label>
+      <textarea id="dnaInput" spellcheck="false">ATGCGTACGTTAGGATCCGCCACCATGGGCGGCGGCTATAAAGCGCGCGAAATTCCGGAATTCAAGCTTGCGGCCGCTCGAGATGAAACCCGGGTTTAAACGCGCGCGCGTATATATATATATAG</textarea>
+      <div class="row">
+        <button id="analyzeBtn" class="btn">Analyze + Render</button>
+        <button id="demoBtn" class="btn btn-alt">Load Demo</button>
+      </div>
+      <p id="validationMessage" class="status"></p>
+    </section>
+
+    <section class="card model-panel">
+      <h2>Reactive Helix Model</h2>
+      <p class="muted">The helix geometry, labels, and coloring are regenerated from your current sequence.</p>
+      <div class="controls">
+        <label for="speedRange">Rotation speed</label>
+        <input id="speedRange" type="range" min="0" max="100" value="38">
+        <label for="labelDensity">Label density</label>
+        <select id="labelDensity">
+          <option value="high">High</option>
+          <option value="medium" selected>Medium</option>
+          <option value="low">Low</option>
+        </select>
+        <label class="toggle"><input id="showSignals" type="checkbox" checked> Show biological signal overlays</label>
+      </div>
+      <canvas id="helixCanvas" width="980" height="520" aria-label="DNA helix model"></canvas>
+      <div class="legend">
+        <span><i class="dot a"></i>A</span>
+        <span><i class="dot t"></i>T</span>
+        <span><i class="dot c"></i>C</span>
+        <span><i class="dot g"></i>G</span>
+        <span><i class="dot signal"></i>Signal Site</span>
+        <span><i class="dot protein"></i>Protein Region</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>Primary Metrics</h3>
+      <div id="primaryMetrics" class="metrics-grid"></div>
+    </section>
+
+    <section class="card">
+      <h3>Genome Complexity Layer</h3>
+      <div id="complexityMetrics" class="metrics-grid"></div>
+    </section>
+
+    <section class="card">
+      <h3>Codon + Signal Intelligence</h3>
+      <div id="signalMetrics" class="metrics-grid"></div>
+    </section>
+
+    <section class="card">
+      <h3>What The Metrics Mean</h3>
+      <div class="explain-grid">
+        <article>
+          <h4>GC Content</h4>
+          <p>Percent of G/C bases. Higher GC tends to increase duplex stability and can indicate genomic bias.</p>
+        </article>
+        <article>
+          <h4>Shannon Entropy</h4>
+          <p>Measures sequence complexity. Values near 2 bits/base indicate high information diversity in DNA alphabet.</p>
+        </article>
+        <article>
+          <h4>ORFs</h4>
+          <p>Open reading frames are potential protein-coding segments beginning near start codons and ending at stops.</p>
+        </article>
+        <article>
+          <h4>k-mers</h4>
+          <p>Short recurring sequence patterns used for motif discovery, genome signatures, and complexity profiling.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="card">
+      <h3>Six-Frame Translation and ORFs</h3>
+      <pre id="orfOutput" class="mono-block"></pre>
+    </section>
+
+    <section class="card full">
+      <h3>Technical Description (Project Writeup)</h3>
+      <p>
+        This platform performs a multi-layer analysis stack spanning nucleotide-level composition,
+        mesoscopic pattern architecture, coding-frame exploration, and protein-level physicochemical inference.
+        The engine computes compositional asymmetry, sequence entropy, codon and k-mer spectra, canonical
+        molecular signal motifs, enzyme recognition landscapes, tandem repeat structures, and open reading frame
+        candidates across all six translational frames.
+      </p>
+      <p>
+        The visualization subsystem uses parametric helical geometry (radius, rise-per-base, and angular twist)
+        to render a dynamic pseudo-3D double helix in real time. Base pairs are color-mapped by nucleotide identity,
+        projected onto dual strand trajectories, and annotated with indexed complement relationships to preserve
+        both structural readability and sequence traceability.
+      </p>
+      <p>
+        Together, these layers simulate a compact bioinformatics workstation: from raw sequence ingestion to
+        interpretable structural and functional hypotheses suitable for educational demos, project showcases,
+        and rapid exploratory genomics prototyping.
+      </p>
+    </section>
+
+    <section class="card full">
+      <h3>Further Reading (Real Biology Articles)</h3>
+      <ul class="articles">
+        <li><a href="https://www.genome.gov/genetics-glossary/Open-Reading-Frame" target="_blank" rel="noreferrer">NHGRI: Open Reading Frame (ORF) overview</a> — practical explanation of coding regions.</li>
+        <li><a href="https://www.nature.com/scitable/topicpage/dna-sequencing-technologies-key-to-the-human-828/" target="_blank" rel="noreferrer">Nature Education: DNA Sequencing Technologies</a> — core concepts behind modern sequence analysis.</li>
+        <li><a href="https://www.ncbi.nlm.nih.gov/books/NBK26887/" target="_blank" rel="noreferrer">NCBI Bookshelf: The Structure and Function of DNA</a> — foundational DNA structure biology.</li>
+        <li><a href="https://www.khanacademy.org/science/ap-biology/gene-expression-and-regulation/translation/a/translation-dna-to-mrna-to-protein" target="_blank" rel="noreferrer">Khan Academy: Translation (DNA to protein)</a> — codons, amino acids, and protein synthesis.</li>
+        <li><a href="https://www.ebi.ac.uk/training/online/courses/" target="_blank" rel="noreferrer">EMBL-EBI Training</a> — real bioinformatics learning modules and sequence tools.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="container footer">
+    <a href="README.md">README</a>
+    <span>•</span>
+    <span>Built with Python + Biopython + interactive web rendering</span>
+  </footer>
+
+  <script defer src="web_app.js"></script>
+</body>
+</html>
